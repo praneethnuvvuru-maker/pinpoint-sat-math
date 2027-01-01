@@ -1,0 +1,301 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Pinpoint • SAT Math</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;background:#fafaf6;color:#141727;font:16px Arial,sans-serif;--b:#394ff5;--line:#dcdedc}button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}button{background:none;border:0;padding:0;font-weight:600}button,a,summary{touch-action:manipulation}button:hover,a:hover{color:var(--b)}.wrap{width:min(1160px,90%);margin:auto}header,.row,nav,.brand,.action,.meta{display:flex;align-items:center;gap:14px}header,.row{justify-content:space-between}header{height:88px;border-bottom:1px solid var(--line)}nav{gap:36px;font-size:15px;font-weight:500}.brand{font-size:27px;font-weight:750;letter-spacing:-1.5px;gap:8px}.btn,.out{border-radius:11px;padding:17px 25px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:600}.btn{background:var(--b);color:white;box-shadow:0 3px 0 #2436c0}.btn:hover{background:#273dd9;color:white}.out{padding:12px 17px;border:1px solid #c8cad1;background:white;font-size:14px}.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:center;padding:85px 0 96px}.eyebrow,.cap{font-size:13px;letter-spacing:1.55px;font-weight:bold;text-transform:uppercase;color:var(--b);display:flex;align-items:center;gap:9px}.eyebrow:before{content:'';width:28px;height:3px;background:currentColor}h1,h2,h3,p{margin:0}h1{font-size:clamp(55px,5.95vw,84px);line-height:1.03;letter-spacing:-.065em;margin:24px 0 31px}em{font-family:Georgia,serif;font-weight:normal;color:var(--b);letter-spacing:-.055em;position:relative}em svg{position:absolute;bottom:-9px;width:100%;left:0}p{color:#535763;line-height:1.58}.intro{font-size:20px;max-width:462px;letter-spacing:-.35px}.action{margin:32px 0 20px;gap:23px}.action .btn{font-size:17px;padding:19px 28px}.meta{font-size:14px;color:#5a6071;gap:7px}.meta span{margin:0 4px}
+.paper{position:relative;margin:0 22px 0 0;isolation:isolate}.paper:before{content:'';position:absolute;inset:4px -4px -5px 3px;background:#cdd4ff;border:1.5px solid #21284e;transform:rotate(5deg);border-radius:23px;z-index:-1}.card{background:white;padding:28px 30px;border-radius:21px;border:1.5px solid #1d2033;box-shadow:0 4px 0 #171a2c}.star{position:absolute;top:-39px;right:-42px;width:87px;transform:rotate(9deg)}.sample{font-weight:bold;color:var(--b);display:flex;gap:7px;align-items:center;font-size:14px}.tag{background:#f1f2f6;color:#52576b;border-radius:20px;padding:6px 12px;font-size:13px}.question{font-weight:600;font-size:19px;line-height:1.4;letter-spacing:-.45px;margin:20px 0 14px}.graph{display:block;width:100%;height:179px;background:#fafbff;border-radius:10px;margin-bottom:18px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{background:white;display:flex;align-items:center;gap:12px;border:1px solid #cfd3dd;padding:11px 14px;border-radius:10px;text-align:left;font-weight:500;font-size:17px}.choice b{border:1px solid #d7dae4;padding:5px;border-radius:50%;font-size:13px;width:27px;height:27px;flex-shrink:0;text-align:center}.choice:hover,.picked{color:var(--b);background:#f1f3ff;border-color:var(--b)}.picked b{background:var(--b);color:white}.yes{background:#e7fbf0!important;border-color:green!important;color:#11633a!important}.no{background:#fff0ee!important;border-color:#db7261!important;color:#a4301e!important}
+section{padding:80px 0}#how{background:#eef0ff;border-block:1px solid #dadefa;text-align:center}h2{font-size:clamp(35px,4vw,54px);letter-spacing:-.055em;line-height:1.1}h3{font-size:22px;letter-spacing:-.7px;margin-bottom:10px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-top:50px}.steps article{max-width:310px;margin:auto}.steps svg{width:52px;height:52px;margin-bottom:15px}.split{display:grid;grid-template-columns:1fr 1fr;gap:10%;align-items:center}.split p{margin:20px 0}.split h2{margin-top:16px}.box{padding:30px;border-radius:20px;background:white;border:1px solid var(--line)}#faq{border-top:1px solid var(--line);align-items:start}summary{cursor:pointer;font-size:18px;font-weight:600;list-style:none}summary:after{content:'+';float:right}details[open] summary:after{content:'−'}details{padding:21px 0;border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);padding:30px 0;font-size:14px;color:#626778}
+#app{max-width:700px;margin:50px auto;padding-bottom:60px}#app h2{font-size:37px;margin:14px 0}#app p,.feedback{margin:14px 0}#app .question{font-size:24px}#app .choices{margin:20px 0}progress{width:100%;height:10px;accent-color:var(--b);margin:17px 0}.feedback{background:#f1f3ff;padding:15px;line-height:1.5;border-radius:10px;font-size:15px}.list{display:grid;gap:12px;margin:18px 0}.list button{line-height:1.4}small{font-size:14px;color:#586078}button:disabled{opacity:.45;cursor:default}.subtle{color:#545d72;font-size:14px}.tools{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:22px}[hidden]{display:none!important}dialog{max-width:min(90%,455px);border:0;border-radius:20px;padding:28px}dialog::backdrop{background:#16193266}
+@media(max-width:900px){nav{gap:18px}.hero{gap:3%;grid-template-columns:1fr 1fr}.card{padding:21px}.paper{margin-right:9px}.star{width:60px;right:-24px;top:-29px}.intro{font-size:18px}.choice{gap:7px;padding:10px}.action{gap:12px}}
+@media(max-width:760px){nav{display:none}header{height:72px}.brand{font-size:24px}.hero,.steps,.split{display:grid;grid-template-columns:1fr;gap:40px}.hero{padding:50px 0 64px}.hero>div:first-child{margin:auto;width:min(100%,486px)}h1{font-size:clamp(45px,11.7vw,65px);margin:19px 0 27px}.paper{width:min(95%,470px);margin:10px auto}.action{margin-top:25px}.star{right:-16px}.out{padding:11px}.card,.box{padding:19px}.question{font-size:17px}.graph{height:143px}section{padding:54px 0}.meta{font-size:13px}.choice{font-size:16px}.split{gap:23px}#app{margin-top:28px}#app .question{font-size:20px}#app h2{font-size:30px}.row{flex-wrap:wrap}.choices{gap:7px}.tag{font-size:12px}.sample{font-size:13px}.feedback{font-size:14px}}
+.proof{margin:20px 0;border-top:5px solid var(--b)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}.pair div{background:#fff0ee;padding:15px;border-radius:12px}.pair div+div{background:#e6f8ed}.pair strong{display:block;font-size:24px;margin-top:8px}
+#app .success{background:#e3faee;border:1px solid #9bd8bb;color:#14583b;padding:20px;border-radius:16px;margin-bottom:20px}
+#app .offer{background:#192049;color:white;padding:26px;border-radius:19px;margin:20px 0}#app .offer p,#app .offer small{color:#ecedff}.offer .btn{opacity:1;background:#d6dbff;color:#232e61;box-shadow:none}.offer .out{color:#202347}
+.day{display:grid;grid-template-columns:65px 1fr auto;gap:10px;align-items:center;padding:15px 0;border-bottom:1px solid #e2e4ee}.day small{font-size:13px}.day.done{color:#147041}.day b{font-size:15px}.note{white-space:pre-wrap;line-height:1.6;overflow-wrap:anywhere}input{padding:12px;border-radius:10px;border:1px solid #a2aacb;font:inherit}.offer .tools{margin:14px 0}.meter{display:flex;gap:4px;margin:20px 0}.meter i{flex:1;height:7px;border-radius:6px;background:#e1e3ee}.meter i.done{background:var(--b)}@media(max-width:500px){.day{grid-template-columns:56px 1fr auto}.day small{font-size:12px}.offer .out,.offer .btn{width:100%}}
+#app input[type=number]{width:100%;margin:10px 0}.day button{font-size:14px;color:var(--b)}#account{color:#3441ae}.scoreline{display:flex;justify-content:space-between;gap:10px;margin:16px 0}.lesson{background:#eef0ff;border-radius:14px;padding:18px;margin:18px 0}#app .lesson p{margin:6px 0}.lesson strong{line-height:1.6}.reportbar{height:8px;border-radius:6px;background:var(--b);margin:10px 0}#syncMsg{margin:10px auto}@media(max-width:560px){header.wrap{height:auto;min-height:76px;padding:10px 0;gap:6px}header .row{gap:8px}header .out{font-size:13px;padding:10px 8px}header .brand{font-size:21px;gap:3px}header .brand svg{width:27px}header .out svg{display:none}#account{font-size:13px}.day{grid-template-columns:53px 1fr auto}}@media(max-width:365px){header.wrap{flex-wrap:wrap}}
+.authbox{max-width:470px;margin:30px auto}.authbox input,.authbox #google{width:100%}.authbox #msg{line-height:1.5;color:#3b4598}.authbox label{font-weight:600}.authbox h2{letter-spacing:-1.6px}#published,.sample-reviews{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:18px;color:#515667;line-height:1.6;overflow-wrap:anywhere}#published strong{color:var(--b);letter-spacing:3px}#reviews{border-top:1px solid var(--line)}textarea,select{font:inherit;padding:12px;border-radius:10px;border:1px solid #a2aacb;width:100%;background:white}#reviews .row{flex-wrap:wrap}
+#published:empty{display:none}
+#sprint h2{margin:16px 0 32px}
+.spotlight{display:grid;grid-template-columns:1.12fr 1fr;border:1px solid #d9ddeb;border-radius:26px;overflow:hidden;background:white;align-items:stretch}
+.probe,.pitch{padding:clamp(24px,3.5vw,48px);min-width:0}
+.probe{background-color:#edf0ff;background-image:radial-gradient(#cad1ef 1px,transparent 1px);background-size:18px 18px;display:flex;flex-direction:column;justify-content:center}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 23px}
+.topics button{background:white;border:1px solid #c2caeb;font-size:14px;border-radius:50px;padding:11px 17px}
+.topics [aria-pressed=true]{background:#202958;color:white;border-color:#202958}
+.sheet{background:white;border:1px solid #ced5f2;box-shadow:0 5px 0 #d8dfff;border-radius:16px;padding:clamp(18px,2.3vw,30px);position:relative}
+.sheet h3{font-size:clamp(20px,2vw,25px);line-height:1.27;margin-bottom:17px;letter-spacing:-.6px}
+.sheet .workline{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.workline span{font-weight:bold;padding:8px 13px;border-radius:8px;background:#e1f7eb;color:#0b6742}
+.workline span:first-child{background:#fff0eb;color:#a33420}
+.sheet p,.pitch p{font-size:16px;line-height:1.5;color:#464d64}
+.sheet .step{margin-top:17px;padding-top:15px;border-top:1px dashed #bfc6db;font-size:15px;color:#293fc1}
+.pitch{display:flex;flex-direction:column;justify-content:center}
+.pitch h3{font-size:clamp(24px,2.3vw,32px);letter-spacing:-1.2px}
+.pitch .btn{width:100%;margin:20px 0 13px}
+.pitch .btn span{font-size:22px;line-height:16px}
+.pitch small{line-height:1.5;font-size:14px;display:block}
+.pitch .btn+small{text-align:center}
+.cost{margin-top:23px;border-top:1px solid #dde0ea;padding-top:18px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.cost strong{font-size:36px;letter-spacing:-2px}
+.cost b,.cost span{font-size:14px}
+.cost span{font-weight:bold;color:#3144c3}
+.pitch .contents{margin:8px 0 10px}
+#app .nextSet{margin:22px 0;padding:20px;border-radius:16px;background:#eff1ff}
+#app .nextSet p{color:#202958;margin:9px 0 0}
+#app .nextSet h3{margin:10px 0 0}
+#app .nextSet .meter{margin:12px 0}
+@media(max-width:790px){.spotlight{grid-template-columns:1fr}.pitch{grid-row:1}.probe,.pitch{padding:23px}.topics button{padding:11px 12px;font-size:13px}.topics{gap:5px}.sheet{padding:16px}.sheet .workline{gap:7px}.workline span{padding:7px 9px}#sprint h2{margin-bottom:22px}}
+@media(max-width:390px){.probe,.pitch{padding:17px}.topics button{padding:11px 8px;font-size:12px}}
+#hint .btn,#hint .out{padding:12px 16px}
+#hint .question{margin:16px 0;font-size:18px}
+.sample-reviews .cap{font-size:11px;margin-bottom:12px}
+.sample-reviews b{display:block;margin-top:14px;font-size:14px}
+#finish{text-align:center;background:#eef0ff}
+#finish h2{margin-bottom:24px}
+
+
+.payline{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.payline strong{color:#ffdc63;font-size:24px}
+.offer small{display:block;line-height:1.55}
+#app .offer .btn{background:#ffdc63;color:#151938}
+#app .offer .out{background:white}
+#app .offer .tools>*{flex:1 1 210px;min-height:56px;padding-inline:10px}
+#app .offer .tools button:disabled{opacity:.65}
+#app .offer button:hover{box-shadow:0 0 0 3px #98acff}
+#app .offer .tools{gap:10px}
+#app .note{overflow-wrap:anywhere}
+#app .offer h3{margin:0}
+@media(max-width:560px){#app .offer{padding:20px}#app .tools button{width:100%;min-height:46px}#app .offer .tools>*{flex:1 1 100%}#app .offer .tools{flex-direction:row}}
+
+.confidence{display:flex;align-items:center;gap:12px;margin-top:18px}
+.confidence small{line-height:1.4;max-width:330px}
+.confidence .out{font-size:14px;white-space:nowrap;padding:12px 15px}
+.confidence [aria-pressed=true]{background:#fff5c4;color:#543d00;border-color:#b7931a}
+#app .recall{margin:24px 0;background:#f4f6ff;border-color:#ccd4ff}
+#app .recall h3{margin-top:14px}
+#app .recall .cap{line-height:1.45}
+.tracks{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}
+.tracks span{font-size:14px;background:white;padding:9px 12px;border-radius:9px;border:1px solid #cbd1f1;font-weight:bold}
+.tracks .kept{background:#d0f4df;color:#165244}
+.tracks .once{background:#ffefad;color:#654a0b}
+.history{padding:14px 0;line-height:1.55;border-top:1px solid #d5d9e7}
+#app .recallHint{color:#2c438c;font-size:15px}
+@media(max-width:550px){.confidence{flex-direction:column;align-items:start}.confidence small{font-size:13px}}
+
+.pace{display:grid;grid-template-columns:repeat(15,1fr);align-items:end;gap:clamp(3px,1vw,10px);margin:24px 0 10px;text-align:center;font:12px Arial;color:#414b67}
+.pace i{display:block;border-radius:4px 4px 1px 1px;margin-bottom:5px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin-bottom:10px}
+.legend span:before{content:"";display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:50%}
+.pace .correct,.legend span:first-child:before{background:#4859d8}
+.pace .guessed,.legend span:nth-child(2):before{background:#d89600}
+.pace .missed,.legend span:last-child:before{background:#d94b52}
+
+#app .setup{padding:clamp(19px,4vw,38px);max-width:640px;margin:auto;box-shadow:0 6px 0 #e2e6fa}
+.setupHead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.setupHead svg{flex-shrink:0}
+#app .setupHead h2{margin:0}
+.setupMeter{display:flex;gap:6px;margin:16px 0 24px}
+.setupMeter i{height:5px;flex:1;background:#e7eafd;border-radius:8px}
+.setupMeter i:first-child,.setupMeter .filled{background:#394ff5}
+.setup fieldset{min-width:0;border:0;padding:0;margin:22px 0}
+.setup legend{font-weight:bold;padding:0;margin-bottom:10px}
+.prefGrid{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}
+.prefGrid.time{grid-template-columns:repeat(4,1fr)}
+.prefGrid.focus{grid-template-columns:repeat(2,1fr)}
+.prefGrid button{border:1px solid #cfd4e6;border-radius:12px;min-height:49px;padding:9px 6px;font-size:15px;line-height:1.3}
+.prefGrid button:hover{border-color:#394ff5}
+.prefGrid [aria-pressed=true]{color:#283bc6;background:#eff1ff;box-shadow:inset 0 0 0 1px #394ff5;border-color:#394ff5}
+.prefGrid [aria-pressed=true]:before{content:"✓ ";font-weight:bold}
+.planNote{white-space:pre-line}.planNote,.goals,.goalLine{border-radius:12px;padding:14px 16px;background:#eef1ff;line-height:1.5;color:#263986;font-size:15px;overflow-wrap:anywhere}
+.goals,.goalLine{margin-bottom:18px;flex-wrap:wrap}
+.setupNav{display:flex;gap:10px;margin:20px 0 15px}
+.setupNav .btn{flex:1;padding-inline:10px}
+.setup small{display:block;line-height:1.5}
+@media(max-width:550px){.prefGrid.score,.prefGrid.time{grid-template-columns:1fr 1fr}.prefGrid.score button:last-child{grid-column:1/-1}.setupHead svg{width:42px;height:42px}.setup .cap{font-size:11px;letter-spacing:.7px}.setup .subtle{font-size:13px}.setupNav .btn,.prefGrid button{font-size:14px}.prefGrid.focus button{min-height:61px}}
+
+.correctionNav{flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.lastTry{padding:17px 20px;margin-bottom:16px;border:1px solid #d9dffb;background:#f0f3ff;border-radius:16px}
+.priorValues{display:flex;gap:12px 22px;flex-wrap:wrap;margin-top:10px;font-size:15px}
+.priorValues b{color:#ae3427;padding-left:5px}
+.priorValues span+span b{color:#096647}
+#app .lastTry p{margin:8px 0;color:#303958;font-size:15px}
+#app .lastTry details{border:0;padding:0;background:transparent;margin:0}
+#app .lastTry summary{padding:3px 0;font-size:14px;color:#3645a0}
+#app .retryBox h2{margin:0;font-size:clamp(23px,3vw,29px);letter-spacing:-.8px}
+#app .retryBox .question{font-size:clamp(18px,2.2vw,21px);margin:12px 0 0;line-height:1.4}
+#app .retryBox .choices{margin:16px 0}
+.retryActions,.retryLinks{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.retryActions .btn{flex:1;padding:15px;min-width:145px}
+.retryActions .out{padding:15px}
+.retryLinks{justify-content:space-between;margin:16px 0}
+.retryLinks details{flex:1;min-width:225px}
+.retryLinks .out{min-height:46px}
+#app .otherSkills summary{font-size:16px}
+@media(max-width:580px){#app .lastTry{padding:14px}.retryLinks>.out{width:100%}.retryActions{gap:8px}.retryActions .out{padding:14px 10px}.correctionNav .cap{letter-spacing:1px;font-size:12px}}
+
+.examFields{display:grid;gap:9px;margin:16px 0}
+.examFields label{display:block;font-weight:bold;margin:7px 0}
+.examFields input,.examFields textarea{font:inherit;padding:12px;width:100%;min-width:0;border-radius:10px;background:white;border:1px solid #bbc2db;margin:6px 0 12px}
+.examFields input[type=file]{font-size:14px}
+.examFields details{min-width:0}
+#parsed{color:#273da7;line-height:1.5;font-size:14px;overflow-wrap:anywhere}
+.calendarEntry{margin:20px 0}
+.calendarEntry h3{margin:12px 0 0}
+.studyDate{display:grid;grid-template-columns:75px 1fr auto;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid #dbe0ed}
+.studyDate small{color:#3543a1}
+.offer hr{border:0;border-top:1px solid #546080;margin:26px 0}
+.pitch .out{margin:6px 0 12px}
+@media(max-width:540px){.studyDate{grid-template-columns:65px 1fr}.studyDate small{grid-column:2}.examFields{grid-template-columns:minmax(0,1fr)}}
+.importCTA{margin-top:18px;color:#3043c6;font-size:15px;text-align:left}.examFields input[type=date]{max-width:100%}.examFields details[open]{overflow-wrap:anywhere}.completeCard{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);padding:clamp(23px,4vw,50px);border-radius:26px;background:radial-gradient(ellipse at 95% 0%,#4d4ac5,transparent 58%),linear-gradient(125deg,#131833,#202975);color:white;margin:24px 0;align-items:center}
+.completeCopy{position:relative;min-width:0}
+.completeCopy svg{position:absolute;right:0;top:-10px;width:clamp(36px,4.4vw,62px)}
+.planLabel,.weekLabel,.lessonCount{font-size:12px;font-weight:bold;letter-spacing:1.4px;text-transform:uppercase;line-height:1.5}
+.planLabel{color:#ffdc63}
+.completeCopy h3{font-size:clamp(30px,3.2vw,44px);letter-spacing:-.046em;line-height:1.08;margin:19px 0 12px;max-width:90%;text-wrap:balance}
+.completeCard .completeCopy p{color:#e0e4ff;line-height:1.55;font-size:16px}
+.price29{display:flex;gap:17px;align-items:center;margin:20px 0}
+.price29 strong{font-size:58px;line-height:1;letter-spacing:-3px}
+.price29 span{color:#e0e4ff;font-size:14px;line-height:1.4}
+.includes{font-weight:bold;font-size:15px;border-top:1px solid #ffffff42;padding-top:20px}
+.completeCopy ul{padding:0;margin:12px 0 0;list-style:none}
+.completeCopy li{position:relative;padding-left:23px;font-size:15px;line-height:1.5;margin-top:6px}
+.completeCopy li:before{content:"✓";position:absolute;left:0;color:#ffdc63;font-weight:bold}
+.weekPreview{background:white;color:#151832;min-width:0;padding:clamp(18px,2.3vw,30px);border-radius:20px;box-shadow:0 8px 0 #0c113b45}
+.weekLabel{color:#474d68;letter-spacing:1px}
+.dayTabs{margin:18px 0;display:grid;gap:5px;grid-template-columns:repeat(7,1fr)}
+.dayTabs button{min-width:0;width:100%;background:#f1f3fb;border-radius:10px;color:#525671;font-weight:normal;font-size:12px;padding:11px 0}
+.dayTabs b{display:block;color:#141727;font-size:17px;margin-top:6px}
+.dayTabs button:hover{background:#dfe4ff}
+.dayTabs [aria-pressed=true],.dayTabs [aria-pressed=true]:hover,.dayTabs [aria-pressed=true] b{background:var(--b);color:white}
+.dayContent{min-height:145px;border-left:3px solid #394ff5;padding:6px 0 6px 15px;margin:20px 0}
+.lessonCount{color:#3346cc;font-size:11px}
+.dayContent h4{font-size:23px;letter-spacing:-.7px;margin:8px 0}
+#app .dayContent p,.dayContent p{margin:0;line-height:1.5;color:#53596c;font-size:15px}
+.fullCTA{background:#ffdd61;color:#191c38;width:100%;border-radius:12px;padding:16px 8px;font-weight:700;box-shadow:0 3px 0 #d29d22}
+.fullCTA:hover{color:#11142b;background:#ffd33b}
+.goalCTA,.offerOptions button{display:block;color:#3143be;font-weight:bold;margin:18px auto 12px;font-size:14px}
+.offerOptions{display:flex;gap:6px;flex-wrap:wrap;justify-content:space-around;align-items:center}
+.offerOptions button{padding:8px 5px;margin:12px 0;border:none}
+.weekPreview small{display:block;text-align:center;font-size:13px}
+#app .completeCard{grid-template-columns:1fr;gap:22px;padding:28px}
+#app .completeCopy h3{font-size:32px}
+#app .completeCopy svg{width:38px}
+@media(max-width:880px){.completeCard{grid-template-columns:1fr}.completeCopy svg{width:42px}.dayContent{min-height:125px}}
+@media(max-width:540px){.completeCard,#app .completeCard{padding:19px 14px}.completeCopy{padding:6px}.weekPreview{padding:16px 12px}.dayTabs{gap:3px}.dayTabs button{font-size:11px}.dayTabs b{font-size:15px}.price29 strong{font-size:50px}.fullCTA{font-size:15px}.completeCopy svg{width:32px}}
+body:has(#landing[hidden]) header nav{display:none}
+#app .progressMore{margin-top:32px}
+#app .progressMore>details>summary{font-size:17px;letter-spacing:0}
+#app .progressMore>details[open]{padding-bottom:20px}
+
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tiers article{border:1px solid #d9ddeb;background:white;border-radius:22px;padding:clamp(20px,2vw,30px);display:flex;flex-direction:column;min-width:0}
+.tiers .highlight{border-color:#9daaff;background:#eef0ff}
+.tiers h3{margin:0 0 14px}.amount{font-size:40px;letter-spacing:-2px;font-weight:700}
+.amount small{font-size:14px;font-weight:400;letter-spacing:0;color:#464d64}
+.availability{margin-top:14px;align-self:flex-start;background:#d7f6e4;color:#14583b;border-radius:8px;padding:7px 10px;font-size:14px}
+.closed{background:#ffebce;color:#78380b}
+.tiers ul{margin:20px 0 24px;padding:0;list-style:none;color:#363e56;line-height:1.45}
+.tiers li{padding-left:22px;position:relative}.tiers li+li{margin-top:10px}.tiers li:before{content:"✓";position:absolute;left:0;color:#3043c6;font-weight:bold}
+.tiers button{margin-top:auto;width:100%;min-height:50px;font-size:16px;padding:12px}
+.terms{margin:18px auto 32px;color:#464d64;line-height:1.55;font-size:15px;max-width:850px;text-align:center}
+#completePreview{min-width:0;align-self:center}.spotlight .weekPreview{box-shadow:none}
+.weekPreview h3{margin:10px 0;font-size:25px}.weekPreview .weekLabel{color:#3142b8}
+@media(max-width:850px){.tiers{grid-template-columns:1fr}.terms{text-align:left}.spotlight{grid-template-columns:1fr}}
+
+.tiers article>div[id$=Launch]{margin-top:auto}.tiers article>button.subtle{margin-top:4px;font-size:14px}.tiers .interest,.launch .interest{width:100%}.interest[aria-pressed=true]{background:#185e48;color:white}.voteStatus:not(:empty){display:block;margin:8px 0}
+.launchBox{padding:18px;background:#eef0ff;border-radius:16px;margin-top:14px}
+.daily{padding:30px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.insights{margin-bottom:12px}.scoreTrack,.weekDots{display:flex;gap:4px;margin:12px 0}.scoreTrack i,.weekDots b{flex:1;border-radius:6px;background:#dfe3fa}.scoreTrack i{height:10px}.scoreTrack .missed{background:#ec846f}.scoreTrack .hit{background:#394ff5}.scoreTrack .guessed{background:#edb743}
+.skillRow{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px;align-items:center;padding:10px 0;border-bottom:1px solid #e3e6f3;font-size:15px}
+.skillRow strong,.skillRow :last-child{text-align:right}.labels{margin-top:12px;font-size:13px;color:#535a74}
+.insights table{width:100%;font-size:14px;text-align:left;margin:14px 0;border-collapse:collapse}.insights td,.insights th{padding:8px 4px;border-bottom:1px solid #e6e8f3}.insights td{font-variant-numeric:tabular-nums}
+.weekDots b{text-align:center;font-size:13px;padding:10px 0}.weekDots .studied{background:#c8f5d9;color:#104b38}
+#app .planPeek summary{color:#3043c6}.weekly{margin:0 0 18px}.builder select{display:block;width:100%;padding:12px;font:inherit;border:1px solid #b8c0dc;border-radius:10px;margin-top:6px;background:white;color:inherit}
+#app .insights small{line-height:1.5;color:#555d76}
+@media(max-width:540px){#app .insights{padding:15px}.skillRow,.insights table{font-size:12px}.skillRow{grid-template-columns:1.35fr 1fr 1.05fr}.weekDots b{font-size:11px}.daily .tools{flex-wrap:wrap}.insights .day{grid-template-columns:52px minmax(0,1fr) 47px;font-size:13px}}
+
+#app .fixWin{max-width:535px;margin:0 auto 20px}.fixWin summary{padding:8px 0;font-size:14px}.resultShell{max-width:535px;margin:0 auto;text-align:center}
+.resultTop{display:flex;align-items:center;gap:22px;text-align:left;justify-content:center;margin:0 auto 28px}
+.scoreDial{width:102px;aspect-ratio:1;flex:none;display:grid;place-items:center;background:conic-gradient(var(--b) var(--score),#e4e7f4 0);border-radius:50%}
+.scoreDial strong{background:#fafaf6;border-radius:50%;width:84%;height:84%;display:flex;align-items:baseline;justify-content:center;padding-top:23%;font-size:30px;letter-spacing:-1.5px}
+.scoreDial span{font-size:17px;color:#626882;letter-spacing:0}
+#app .resultTop h2{font-size:clamp(22px,4vw,30px);letter-spacing:-1px;margin:7px 0}
+.resultTop .cap,.sprintHero .planTag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px}
+.resultTop small{font-size:15px;color:#525871}
+.sprintHero{position:relative;overflow:hidden;background:#1c245b;color:white;border-radius:24px;padding:34px;text-align:left}
+.sprintHero:before,.sprintHero:after{content:"";position:absolute;right:-68px;top:-86px;width:192px;height:192px;border-radius:50%;border:18px solid #394ff53b;pointer-events:none}
+.sprintHero:after{width:108px;height:108px;right:-26px;top:-44px}
+.sprintHero .planTag{color:#ffdf72}
+#app .sprintHero h3{position:relative;font-size:clamp(26px,4vw,33px);letter-spacing:-1.2px;margin:14px 0 10px;line-height:1.08}
+#app .sprintHero p{color:#e3e6ff;font-size:17px;line-height:1.48;margin:10px 0 20px}
+.sprintMeta{font-size:14px;font-weight:600;margin:0 0 14px}
+#app .sprintHero .btn{background:#ffdb62;color:#14172b;box-shadow:0 3px #d4a832;width:100%;padding:17px 8px;font-size:18px}
+#app .sprintHero .btn:hover{background:#ffe798}
+.sprintHero small{display:block;color:#dce1ff;text-align:center;margin:15px 0 0;font-size:13px}
+.freeNext,.memberNext{margin:16px auto 0}
+#app .freeNext .btn{background:transparent;box-shadow:none;color:#2439c0;font-size:16px;padding:12px 8px}
+.reportLink{display:block;font-size:15px;color:#515975;padding:12px;margin:0 auto;font-weight:500}
+.reportLink:hover,.freeNext .btn:hover{text-decoration:underline}
+.resultShell>.subtle{display:block;margin:0 0 20px}
+.orderCard{text-align:left}.orderCard .day{text-align:left}
+.totalRow{display:flex;justify-content:space-between;align-items:center;margin:24px 0;gap:8px;flex-wrap:wrap}
+.totalRow strong{font-size:28px;letter-spacing:-1px}.totalRow small{font-size:13px;letter-spacing:0}
+.launchNote{font-size:15px;line-height:1.45;background:#eef0ff;padding:14px;border-radius:12px;color:#283576;margin-bottom:16px}
+.orderCard .reportLink{margin-top:10px}
+@media(max-width:540px){#app:has(.resultShell){margin-top:28px}.resultTop{gap:14px;margin-bottom:22px}.scoreDial{width:78px}.scoreDial strong{font-size:23px}.scoreDial span{font-size:14px}.resultTop .cap{font-size:10px}.sprintHero{padding:24px 20px}#app .sprintHero p{font-size:16px}#app .sprintHero .btn{font-size:16px}.sprintMeta{font-size:13px}}
+
+.hero .action{flex-wrap:wrap;gap:12px}
+#heroPayment{color:#293ebf;border-color:#9da9f7;background:#eef0ff;font-size:15px;padding:18px 15px}
+#heroPayment:hover{background:#e1e6ff}
+#app .payPreview:disabled{display:flex;opacity:1;color:white;background:#4958c6;box-shadow:none;cursor:not-allowed;width:100%;font-size:19px}
+#app .previewNote{color:#555d76;text-align:center;font-size:14px;margin:10px 0 22px}
+.orderCard .interest{background:white;color:#273dd9;box-shadow:none;border:1px solid #a0aaf9}
+.orderCard .interest[aria-pressed=true]{background:#e2f4ef;color:#154537}
+.tiers div[id$=Launch] button{font-size:15px;padding-inline:6px}
+@media(max-width:520px){.hero .action>*{width:100%}#heroPayment{padding:13px}}
+</style>
+<body><header class=wrap><button class=brand onclick="home()"><svg viewBox="0 0 40 40" width=36 fill=none stroke="#394ff5" stroke-width=5><circle cx=19 cy=21 r=15 /><circle cx=19 cy=21 r=6 /><path d="M19 21L37 3" stroke="#fafaf6" stroke-width=10 /><path d="M19 21L36 4M29 1v10h10" /></svg>Pinpoint</button><nav><a href="#how" onclick="home()">How it works</a><a href="#sprint" onclick="home()">Plans & pricing</a><a id=reviewNav hidden href="#reviews" onclick="home()">Reviews</a><a href="#faq" onclick="home()">FAQ</a></nav><div class=row><button id=account class=subtle onclick="profile()">Connecting…</button><button class=out onclick="report()"><svg width=17 height=17 viewBox="0 0 18 18" stroke=currentColor stroke-width=2 stroke-linecap=round><path d="M3 15V9m6 6V3m6 12V6" /></svg>My progress</button></div></header><div id=syncMsg hidden class="wrap feedback" role=status></div>
+<main id=landing><div class="hero wrap"><div><div class=eyebrow>Aiming for 600+ on SAT Math?</div><h1>Stop making<br>the same<br><em>math mistakes.<svg viewBox="0 0 440 22"><path d="M4 17 Q154 -5 434 10 Q145 6 7 22Z" fill="#394ff5" /></svg></em></h1>
+<p class=intro>Find your toughest skills in 15 questions. Preview your 14-day plan and try missed skills again in 48 hours.</p>
+<div class=action><button class=btn id=begin onclick="start()">Start free diagnostic</button><button class=out id=heroPayment onclick="purchaseFlow(false)">Preview payment · $14.99</button></div><div class=meta><svg width=17 height=17 viewBox="0 0 20 20" fill=none stroke=currentColor stroke-width=1.6><circle cx=10 cy=10 r=8 /><path d="M10 5v5l4 2" /></svg>~15 min <span>·</span> 15 questions <span>·</span> No sign-up</div><button class="subtle importCTA" onclick="importSetup()">Already took a test? Import my results →</button></div>
+<div class=paper><div class=card><svg class=star viewBox="0 0 100 100"><path d="M50 2Q53 46 96 50Q54 54 50 98Q46 55 4 50Q46 46 50 2Z" fill="#ffdb53" stroke="#141727" stroke-width=2.5 /><path d="M15 3Q16 17 30 18Q16 19 15 33Q14 19 1 18Q14 17 15 3Z" fill="#ffdb53" stroke="#141727" stroke-width=2 /></svg>
+<div class=row><div class=sample><svg width=18 height=18 viewBox="0 0 20 20" fill=none stroke=currentColor stroke-width=1.7><path d="M3 13L14 2l4 4L7 17l-5 1zM11 5l4 4" /></svg>Try a question</div><span class=tag>Quadratics</span></div>
+<div class=question>The graph shows y = f(x). What is the sum of the zeros of g(x) = f(2x − 3)?</div>
+<svg class=graph viewBox="0 0 400 180" role=img aria-label="Parabola crossing the x-axis at negative two and four"><defs><pattern id=grid x=180 y=65 width=26 height=20 patternUnits=userSpaceOnUse><path d="M26 0H0V20" fill=none stroke="#d9dff2" stroke-width=1.4 /></pattern></defs><rect width=400 height=180 fill="url(#grid)" /><path d="M10 65H390l-6 -4m6 4l-6 4M180 174V7l-4 6m4-6l4 6" stroke="#565d70" stroke-width=1.4 fill=none /><g font-size=13 fill="#434b62"><text x=132 y=54>−2</text><text x=166 y=81>0</text><text x=270 y=54>4</text><text x=384 y=83 font-style="italic">x</text><text x=191 y=15 font-style="italic">y</text></g><path d="M106 7.05 Q206 302.91 306 7.05" fill=none stroke="#394ff5" stroke-width=4 stroke-linecap=round /><g fill="#394ff5"><circle cx=128 cy=65 r=5.5 /><circle cx=284 cy=65 r=5.5 /></g></svg>
+<div class=choices id=demo></div><div id=hint aria-live=polite></div></div></div></div>
+<section id=how><div class=wrap><h2>How Pinpoint works</h2><div class=steps>
+<article><svg viewBox="0 0 52 52" fill="#ffd963" stroke="#161824" stroke-width=2.5><circle cx=21 cy=21 r=16 /><path d="M33 33L48 48" stroke-width=7 /><path d="M13 21h16M21 13v16" /></svg><h3>Review your answers</h3><p>Answer 15 questions. If you miss one, tell us which step you took so we can narrow down the cause.</p></article>
+<article><svg viewBox="0 0 52 52" fill="#bfc8ff" stroke="#161824" stroke-width=2.5><path d="M6 46l4-14L39 3l10 10-29 29zM10 32l10 10M33 9l10 10" /></svg><h3>Try a similar question</h3><p>See the calculation you missed, then solve a similar problem with different numbers.</p></article>
+<article><svg viewBox="0 0 52 52" fill="#a4e3bc" stroke="#161824" stroke-width=2.5><circle cx=26 cy=26 r=22 /><path d="M14 26l9 9 15-18" fill=none stroke-width=4 /></svg><h3>Come back in 48 hours</h3><p>Type your answers without hints. Miss a question and that skill returns tomorrow. Get it right and you’ll see it again in a week.</p></article></div></div></section>
+<section id=sprint class=wrap>
+<h2>Plans and pricing</h2><p id=interestTotals role=status></p><div class=tiers>
+<article><h3>Free diagnostic</h3><div class=amount>$0 <small>No card required</small></div>
+<strong class=availability>Available now</strong>
+<ul><li>15 questions and a personal skill report</li><li>Worked solutions and practice on missed skills</li><li>Follow-up test in 48 hours</li></ul>
+<button id=planGo class=btn onclick="planAction()">Start free diagnostic →</button></article>
+<article><h3>14-day Math Sprint</h3><div class=amount>$14.99 <small>USD once</small></div>
+<strong class="availability closed" id=sprintStatus>Coming soon</strong>
+<ul><li>A daily plan focused on your mistakes</li><li>85 additional questions across 12 sessions</li><li>Three timed sets and a final test to compare with your starting results</li></ul>
+<div id=sprintLaunch></div><button class=subtle id=sprintAction onclick="document.getElementById('examples').scrollIntoView();document.querySelector('.topics button').focus({preventScroll:true})">See sample solutions ↓</button></article>
+<article class=highlight><h3>Complete</h3><div class=amount>$29 <small>USD once</small></div>
+<strong class="availability closed" id=completeStatus>Coming soon</strong>
+<ul><li>Up to 90 days of daily practice tailored to your mistakes</li><li>Everything in Sprint, plus 1,000+ practice variants</li><li>Adaptive 44-question tests, 14-day rechecks and weekly parent reports</li></ul>
+<div id=completeLaunch></div><button class=subtle id=completeAction onclick="document.getElementById('completePreview').scrollIntoView();document.querySelector('.weekPreview button').focus({preventScroll:true})">Preview the $29 plan ↓</button></article>
+</div>
+<p class=terms>Interest votes are anonymous. No charge, emails or reservation. Both plans include a 7-day refund window at launch. Complete practice starts with your first session and ends on day 90 or the day before your test, whichever comes first.</p>
+<div class=spotlight id=examples>
+<div class=probe>
+<div class=cap>Sample solutions</div>
+<div class=topics role=group aria-label="Choose an example">
+<button aria-pressed=true onclick="exampleAt(0)">Algebra</button>
+<button aria-pressed=false onclick="exampleAt(1)">Percents</button>
+<button aria-pressed=false onclick="exampleAt(2)">Quadratics</button></div>
+<div class=sheet aria-live=polite id=sampleFix></div>
+</div>
+<div id=completePreview></div></div></section>
+<section id=reviews class=wrap hidden><div class=row><h2>Student reviews</h2><button class=out onclick="reviewForm()">Write a review</button></div><div id=published aria-live=polite></div>
+</section><section id=faq class="wrap split"><h2>Common questions</h2><div>
+<details><summary>How do I import a practice test?</summary><p>Choose a target when you start, or edit your preferences in My progress. Open “Use a previous practice test” to enter a Math score or upload a CSV of skill totals. For PDF or screenshot reports, enter the totals manually.</p></details>
+<details><summary>Who is this for?</summary><p>Students aiming for 600 or higher on SAT Math who want to stop repeating mistakes. Your results depend on your starting point and practice.</p></details>
+<details><summary>Will I get a predicted SAT score?</summary><p>No. This short check covers 15 specific skills. Use an official full-length practice test to estimate your score.</p></details>
+<details><summary>Where is my progress saved?</summary><p>Signed in? Your answers and progress sync with your Pinpoint account. Guest work stays in this browser until you import it. Your optional study preferences are saved with your answers and excluded from parent reports. Pinpoint records anonymous milestones per diagnostic to measure completion. Interest votes use a random browser ID to let you undo a vote. They are stored separately from your results. Parent reports are only sent when you share them.</p></details>
+<details><summary>Can I use a calculator?</summary><p>Yes. Keep a calculator and scratch paper handy. The diagnostic is untimed.</p></details></div></section><section class="wrap daily"><div><h3>Free SAT Math practice</h3><p>A new question each day, or build a set around one skill.</p></div><div class=tools><button class=btn onclick="dailyQuestion()">Question of the day</button><button class=out onclick="setBuilder()">Build a set</button></div></section><section id=finish><div class=wrap><h2>SAT Math diagnostic</h2><button class=btn onclick="start()">Start free diagnostic</button></div></section></main>
+<main class=wrap id=app hidden></main><footer class=wrap>Pinpoint is independent and is not affiliated with or endorsed by College Board, which owns the SAT trademark.</footer><dialog id=resetBox><h3>Clear your progress?</h3><p>This removes all answers, practice and scheduled retests from your current account or guest session.</p><div class=tools><button class=out onclick="resetBox.close()">Cancel</button><button class=btn onclick="clearData()">Clear progress</button></div></dialog><script src="/app.js?v=checkout-21"></script></body></html>
